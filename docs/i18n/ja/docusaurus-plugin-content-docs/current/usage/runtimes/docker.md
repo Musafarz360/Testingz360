@@ -68,10 +68,6 @@ export SANDBOX_VOLUMES=$HOME/projects:/workspace:rw,/path/to/large/dataset:/data
 
     ```bash
     docker run # ...
-<<<<<<< HEAD
-        -e SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:0.33-nikolaik \
-=======
->>>>>>> upstream/main
         -e SANDBOX_USER_ID=$(id -u) \
         -e WORKSPACE_MOUNT_PATH=$WORKSPACE_BASE \
         -v $WORKSPACE_BASE:/opt/workspace_base \
@@ -124,8 +120,4 @@ docker network create openhands-network
 # 分離されたネットワークでOpenHandsを実行
 docker run # ... \
     --network openhands-network \
-<<<<<<< HEAD
-    docker.all-hands.dev/all-hands-ai/openhands:0.33
-=======
->>>>>>> upstream/main
 ```

@@ -66,8 +66,6 @@ These details may or may not be useful for your current task.
 - Actions with `thought` property are displayed in the UI based on their action type:
   - Regular actions (like "run", "edit") display the thought as a separate message
   - Special actions (like "think") are displayed as collapsible elements only
-<<<<<<< HEAD
-=======
 
 #### Adding User Settings:
 - To add a new user setting to OpenHands, follow these steps:
@@ -83,4 +81,3 @@ These details may or may not be useful for your current task.
   2. Add the setting to the backend:
      - Add the setting to the `Settings` model in `openhands/storage/data_models/settings.py`
      - Update any relevant backend code to apply the setting (e.g., in session creation)
->>>>>>> upstream/main
