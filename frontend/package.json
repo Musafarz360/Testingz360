@@ -1,10 +1,6 @@
 {
   "name": "openhands-frontend",
-<<<<<<< HEAD
-  "version": "0.33.0",
-=======
   "version": "0.39.2",
->>>>>>> upstream/main
   "private": true,
   "type": "module",
   "engines": {
