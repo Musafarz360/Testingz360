@@ -23,28 +23,11 @@ const DEFAULT_TERMINAL_CONFIG: UseTerminalConfig = {
 };
 
 const renderCommand = (command: Command, terminal: Terminal) => {
-<<<<<<< HEAD
-  const { content, type } = command;
-
-  if (type === "input") {
-    terminal.write("$ ");
-    terminal.writeln(
-      parseTerminalOutput(content.replaceAll("\n", "\r\n").trim()),
-    );
-  } else {
-    terminal.write(`\n`);
-    terminal.writeln(
-      parseTerminalOutput(content.replaceAll("\n", "\r\n").trim()),
-    );
-    terminal.write(`\n`);
-  }
-=======
   const { content } = command;
 
   terminal.writeln(
     parseTerminalOutput(content.replaceAll("\n", "\r\n").trim()),
   );
->>>>>>> upstream/main
 };
 
 // Create a persistent reference that survives component unmounts
@@ -79,8 +62,6 @@ export const useTerminal = ({
     }
   };
 
-<<<<<<< HEAD
-=======
   const copySelection = (selection: string) => {
     const clipboardItem = new ClipboardItem({
       "text/plain": new Blob([selection], { type: "text/plain" }),
@@ -128,7 +109,6 @@ export const useTerminal = ({
     return command.slice(0, -1);
   };
 
->>>>>>> upstream/main
   // Initialize terminal and handle cleanup
   React.useEffect(() => {
     terminal.current = createTerminal();
@@ -140,20 +120,14 @@ export const useTerminal = ({
       // This happens when we just switch to Terminal from other tabs
       if (commands.length > 0) {
         for (let i = 0; i < commands.length; i += 1) {
-<<<<<<< HEAD
-=======
           if (commands[i].type === "input") {
             terminal.current.write("$ ");
           }
->>>>>>> upstream/main
           renderCommand(commands[i], terminal.current);
         }
         lastCommandIndex.current = commands.length;
       }
-<<<<<<< HEAD
-=======
       terminal.current.write("$ ");
->>>>>>> upstream/main
     }
 
     return () => {
@@ -162,10 +136,6 @@ export const useTerminal = ({
   }, []);
 
   React.useEffect(() => {
-<<<<<<< HEAD
-    // Render new commands when they are added to the commands array
-=======
->>>>>>> upstream/main
     if (
       terminal.current &&
       commands.length > 0 &&
@@ -173,11 +143,6 @@ export const useTerminal = ({
     ) {
       let lastCommandType = "";
       for (let i = lastCommandIndex.current; i < commands.length; i += 1) {
-<<<<<<< HEAD
-        renderCommand(commands[i], terminal.current);
-      }
-      lastCommandIndex.current = commands.length;
-=======
         lastCommandType = commands[i].type;
         renderCommand(commands[i], terminal.current);
       }
@@ -185,7 +150,6 @@ export const useTerminal = ({
       if (lastCommandType === "output") {
         terminal.current.write("$ ");
       }
->>>>>>> upstream/main
     }
   }, [commands, disabled]);
 
