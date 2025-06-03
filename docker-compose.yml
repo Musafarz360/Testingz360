@@ -10,14 +10,54 @@ services:
       - SANDBOX_RUNTIME_CONTAINER_IMAGE=${SANDBOX_RUNTIME_CONTAINER_IMAGE:-docker.all-hands.dev/all-hands-ai/runtime:0.33-nikolaik}
       #- SANDBOX_USER_ID=${SANDBOX_USER_ID:-1234} # enable this only if you want a specific non-root sandbox user but you will have to manually adjust permissions of openhands-state for this user
       - WORKSPACE_MOUNT_PATH=${WORKSPACE_BASE:-$PWD/workspace}
+      # VS Code and runtime configuration
+      - VSCODE_PORT=41234
+      - SANDBOX_VSCODE_PORT=41234
+      - SANDBOX_INITIALIZE_PLUGINS=true
+      - SANDBOX_USE_HOST_NETWORK=false
+      - SANDBOX_RUNTIME_BINDING_ADDRESS=0.0.0.0
+      - SANDBOX_KEEP_RUNTIME_ALIVE=true
+      - SANDBOX_PAUSE_CLOSED_RUNTIMES=true
+      - SANDBOX_CLOSE_DELAY=300
     ports:
       - "3000:3000"
+      # VS Code port for direct access
+      - "41234:41234"
+      # Runtime app ports range for proxy URLs
+      - "3001-3010:3001-3010"
+      - "8080-8090:8080-8090"
+      - "4000-4010:4000-4010"
+      - "5000-5010:5000-5010"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ~/.openhands-state:/.openhands-state
       - ${WORKSPACE_BASE:-$PWD/workspace}:/opt/workspace_base
+      # Mount config file if it exists
+      - ./config.toml:/app/config.toml:ro
     pull_policy: build
     stdin_open: true
     tty: true
+    networks:
+      - openhands-network
+
+  # Nginx reverse proxy for custom domain support
+  nginx:
+    image: nginx:alpine
+    container_name: openhands-nginx-${DATE:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - openhands
+    restart: unless-stopped
+    networks:
+      - openhands-network
+
+networks:
+  openhands-network:
+    driver: bridge
